@@ -5,4 +5,4 @@ soundfile
 faster_whisper
 flask
 configargparse
-ctranslate2==4.4.0
+ctranslate2==4.6.0
