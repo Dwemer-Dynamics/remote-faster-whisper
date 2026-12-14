@@ -24,7 +24,10 @@ if pytorch_gpu_available; then
 else
   python -m pip install --no-cache-dir --upgrade torch --index-url https://download.pytorch.org/whl/cpu || exit 1
 fi
-python -m pip install --no-cache-dir -r requirements.txt
+if ! python -m pip install --no-cache-dir -r requirements.txt; then
+  echo "Pip install failed. LocalWhisper was not installed."
+  exit 1
+fi
 
 ./conf.sh
 
