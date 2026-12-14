@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "localwhisper",
+  "name": "LocalWhisper",
+  "python": "3.11",
+  "venv": "/home/dwemer/python-stt",
+  "variants": {
+    "cu128": {"lock": "locks/cu128.txt"},
+    "cpu": {"lock": "locks/cpu.txt"}
+  },
+  "modes": {
+    "small_gpu_en": {"links": {"config.yaml": "config-Small-GPU-EN.yaml"}, "variants": ["cu128"]},
+    "small_gpu_es": {"links": {"config.yaml": "config-Small-GPU-ES.yaml"}, "variants": ["cu128"]},
+    "tiny_gpu_en": {"links": {"config.yaml": "config-Tiny-GPU-EN.yaml"}, "variants": ["cu128"]},
+    "medium_gpu_en": {"links": {"config.yaml": "config-Medium-GPU-EN.yaml"}, "variants": ["cu128"]},
+    "skyrim_gpu_en": {"links": {"config.yaml": "config-numbat-GPU-Skyrim-EN.yaml"}, "variants": ["cu128"]},
+    "small_cpu_en": {"links": {"config.yaml": "config-Small-CPU-EN.yaml"}, "variants": ["cpu"]}
+  },
+  "default_mode": {"gpu": "small_gpu_en", "cpu": "small_cpu_en"},
+  "smoke": ["scripts/ddistro_smoke.py"],
+  "port": 9876,
+  "data": []
+}
